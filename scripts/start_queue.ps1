@@ -9,6 +9,6 @@ if (Test-Path $pidFile) {
     }
 }
 $queueArgs = if ($Plan) { @("-u","scripts/train_queue.py","--plan",$Plan) } else { @("-u","scripts/stage1_gpu.py") }
-$p=Start-Process -FilePath .venv/Scripts/python.exe -ArgumentList $Plan -WorkingDirectory (Get-Location).Path -WindowStyle Hidden -RedirectStandardOutput logs/queue.out -RedirectStandardError logs/queue.err -PassThru
+$p=Start-Process -FilePath .venv/Scripts/python.exe -ArgumentList $queueArgs -WorkingDirectory (Get-Location).Path -WindowStyle Hidden -RedirectStandardOutput logs/queue.out -RedirectStandardError logs/queue.err -PassThru
 $p.Id | Set-Content $pidFile
 Write-Output "Queue PID $($p.Id)"

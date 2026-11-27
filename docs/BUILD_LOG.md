@@ -23,3 +23,4 @@ Prepared reproducible builder, deterministic group assignment, cap, sidecar, man
 Recorded deferred Stage 2 Colab demo and training fallback, release instructions, badge and CPU dry-run scope. Planning only.
 Phase 2b verified with scripts/verify_data.py. All 32,329 retained labels paired and validated, manifest and grouped assignment checked, 0 JPEG repairs. Privacy of originals preserved by read-only inspection. Before/after counts and image bytes in reports/phase2b*.json.
 Launched sequential GPU probe/smoke/plan/train workflow. Test candidates 8/12/16 at 640 AMP on both model graphs, select using 5.2 billion bytes reserved. One queue; logs and completion markers retained.
+Corrected launcher and verified active probe stage at PID 17920. Implemented shared confidence-ordered matching at IoU 0.50–0.95, source metrics, validation threshold, PR plots, confusion and TP/FP/FN galleries. Three CPU tests passed.
