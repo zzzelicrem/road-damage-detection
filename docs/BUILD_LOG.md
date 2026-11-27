@@ -6,3 +6,5 @@ Prepared scripts/audit_dataset.py to decode all images with Pillow, hash origina
 
 
 Completed detached audit (PID 20652); logs/audit.out ended with Complete: reports/audit.json. Read aggregate JSON, inspected Japan_001265 and both duplicate label files, checked the adjacent preprocessing notebook for mapping and compared the official challenge taxonomy. Wrote docs/PROJECT_REVIEW.md. No dataset writes. Phase 0 checkpoint uses tag phase-0.
+
+Phase 1: py -0p found only 3.14. winget install Python.Python.3.12 initiated. Verified Git user.name and user.email and origin; added project layout, ignore rules, and user's 20-hour plan and Phase 2a/2b gates.
