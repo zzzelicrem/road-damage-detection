@@ -32,7 +32,11 @@ def main():
     def mark_train_end(trainer):
         nonlocal train_end
         train_end = time.monotonic()
+    completed_epochs = set()
     def finish(trainer):
+        if len(completed_epochs) and trainer.epoch in completed_epochs:
+            return
+        completed_epochs.add(trainer.epoch)
         losses = trainer.tloss.detach().cpu()
         if not torch.isfinite(losses).all():
             raise RuntimeError("Nonfinite training loss")
@@ -53,4 +57,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

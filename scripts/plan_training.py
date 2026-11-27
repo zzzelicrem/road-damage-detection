@@ -11,15 +11,19 @@ def records(name):
 
 def main():
     options={}
-    smoke_seconds=0
+    smoke_seconds=json.loads(Path("reports/batch_probe.json").read_text())["seconds"]
     for workers in [2,4]:
         runs=records(f"smoke_v8_w{workers}")
         smoke_seconds+=sum(r["seconds"] for r in runs)
-        if max(r["reserved_mib"] for r in runs)<=5200:
+        if max(r["reserved_mib"] for r in runs)*2**20<5.2e9:
             options[workers]=runs[-1]["seconds"]
     if not options:
         raise RuntimeError("Reduce batch and repeat smoke: VRAM budget exceeded")
     workers=min(options,key=options.get)
+    cfgfile=Path("configs/yolo.yaml")
+    shared=yaml.safe_load(cfgfile.read_text())
+    shared["workers"]=workers
+    cfgfile.write_text(yaml.safe_dump(shared,sort_keys=False))
     baseline=records("smoke_faster")
     smoke_seconds+=sum(r["seconds"] for r in baseline)
     usable=4.5*3600-smoke_seconds
@@ -36,6 +40,7 @@ def main():
     val_time=records(f"smoke_v8_w{workers}")[-1].get("validation_seconds",0)
     val_count=sum((manifest.split=="val") & (manifest.derived!=""))
     smoke_val=len(Path("data/smoke_val.txt").read_text().splitlines())
+    full_seconds=(options[workers]-val_time)*len(train)/smoke_n
     val_per_epoch=val_time*val_count/smoke_val
     fraction=min(1.,max(0.,(ybudget/8/1.15-val_per_epoch)/full_seconds))
     if fraction<=0:
@@ -60,9 +65,14 @@ def main():
         stages.append(dict(name="faster",script="scripts/train_faster.py",
                            args=["--data","data/budget.yaml","--epochs",2,"--limit",limit,"--workers",workers]))
     Path("configs/training.yaml").write_text(yaml.safe_dump(dict(stages=stages)))
-    print(dict(smoke_seconds=smoke_seconds,workers=workers,seconds_by_workers=options,
+    decision=dict(smoke_seconds=smoke_seconds,workers=workers,seconds_by_workers=options,
                estimated_full_epoch=full_seconds,yolo_seconds_each=ybudget,train_count=len(selected),
-               train_fraction=fraction,baseline_seconds=baseline_budget,baseline_images_per_epoch=limit))
+               train_fraction=fraction,baseline_seconds=baseline_budget,baseline_images_per_epoch=limit)
+    decision["loss_trends"]={name:[r["loss"] for r in records(name)] for name in ("smoke_v8_w2","smoke_v8_w4","smoke_faster")}
+    Path("reports/training_plan.json").write_text(json.dumps(decision,indent=2))
+    with Path("docs/BUILD_LOG.md").open("a",encoding="utf8") as f:
+        print("\nMeasured GPU plan:",json.dumps(decision),file=f)
+    print(decision)
 
 
 if __name__=="__main__":
