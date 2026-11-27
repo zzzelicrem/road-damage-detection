@@ -1,0 +1,17 @@
+source,pair_type,pairs,mean_bits,p10,median,p90,fraction_le_8
+All,neighbor,15723,28.768,21.0,29.0,36.0,0.0003
+All,control,15723,28.72,21.0,29.0,36.0,0.0003
+China_Drone,neighbor,1099,31.557,23.0,32.0,41.0,0.0
+China_Drone,control,1099,31.993,23.0,32.0,40.0,0.0009
+China_MotorBike,neighbor,933,31.102,24.0,31.0,38.0,0.0
+China_MotorBike,control,933,30.886,23.0,31.0,38.0,0.0011
+Czech,neighbor,1070,26.738,20.0,27.0,33.0,0.0
+Czech,control,1070,26.828,21.0,27.0,33.0,0.0
+India,neighbor,2800,27.404,20.0,27.0,35.0,0.0014
+India,control,2800,27.086,20.0,27.0,34.0,0.0004
+Japan,neighbor,3801,30.064,24.0,30.0,36.0,0.0
+Japan,control,3801,30.095,24.0,30.0,36.0,0.0
+Norway,neighbor,3741,26.467,19.0,26.0,33.0,0.0003
+Norway,control,3741,26.454,19.0,26.0,34.0,0.0003
+United_States,neighbor,2279,30.711,24.0,31.0,38.0,0.0
+United_States,control,2279,30.581,23.0,30.0,38.0,0.0

@@ -78,3 +78,49 @@ Estimates below are planning allowances. All additions await approval.
 ## One-day schedule
 
 Planning estimates in elapsed hours, contingent on prompt approvals and available dependencies. Hour 0–1 audit and decisions; 1–2 environment; 2–4 mapping, regrouping and EDA; 4–5 smoke tests and worker/batch choice; 5–9 YOLOv8s; 9–13 YOLO11s; 13–15 Faster R-CNN; 15–18 unified evaluation and error analysis; 18–19 EigenCAM; 19–21 CPU demo and ONNX; 21–23 report, tests and resume bullets; 23–24 recovery buffer. Training allocation is at most 11 GPU hours including smoke tests, leaving one hour inside the 12-hour training ceiling. If a YOLO run projects above four hours, reduce both runs' epoch count or use the same seeded stratified training fraction **before** launching either. Report actual exposure and the baseline time cap. If mapping or split review overruns, use the buffer and shorten matched training runs. Do not relax the held-out evaluation.
+
+## Phase 2a checkpoint
+
+### Leakage and split design
+
+The current split has verified numeric-neighbor mixing. This audit found **no overall enrichment of visually similar frames** among those neighbors. The 64-bit difference hash compares adjacent columns in a grayscale 9 × 8 thumbnail. Smaller Hamming distances mean more similar coarse image structure. For each cross-split neighbor, the seed-42 control reused its first image and drew a non-neighbor from the second image's split and camera source. Controls were sampled with replacement.
+
+| Pair population | Pairs | P10 | Median | P90 | Mean bits | Within 8 bits |
+|---|---:|---:|---:|---:|---:|---:|
+| Neighbor IDs | 15,723 | 21 | 29 | 36 | 28.768 | 0.03% |
+| Matched random controls | 15,723 | 21 | 29 | 36 | 28.720 | 0.03% |
+
+Six of seven sources have identical neighbor and control medians. US neighbors have median 31 versus 30 for controls. India has a small close-match tail (0.14% versus 0.04%). This warrants caution about individual frames. Global hashes can miss repeated road segments viewed from different positions. GPS, route identity and shared damage instances remain unverified. [Source-level results](../reports/frame_similarity.csv)
+
+Recommend **100 consecutive numeric IDs per camera source**, using integer division of the numeric suffix by 100. An inventory of the 33,986 available gap-one pairs found 663 pairs straddling 50-ID block boundaries (883 occupied blocks), 325 at width 100 (443 blocks), and 160 at width 200 (223 blocks). Width 100 keeps 99.04% of such pairs within blocks while leaving 443 groups for stratification. This is an engineering choice based on the local ID distribution. The hash test cannot estimate route length. In 2b audit the actual assigned boundaries and resolve surviving cross-split neighbor pairs before freezing the manifest.
+
+### Class review
+
+Inspected all 60 panels. Yellow boxes denote the sheet ID and blue boxes give context for other IDs. Confidence describes visual agreement; the search of 194 candidate local documents produced no authoritative numeric conversion map.
+
+| Local ID | Best hypothesis | Confidence | Visible evidence |
+|---|---|---|---|
+| 0 | D00 longitudinal crack | High | China_MotorBike_001932 shows long fissures following the road. China_Drone_001329 shows a thin lengthwise fissure beside a crossing. Some Japanese boxes are too small to resolve. |
+| 1 | D10 transverse crack | High | Norway_005320 and Japan_002661 show thin bands across the lane. China_MotorBike_000235 shows a lateral fissure beside the painted centerline. |
+| 2 | D20 alligator or fatigue cracking | High | Japan_010011 shows a branching polygonal network. China_MotorBike_001430 shows a mesh around the white line. Japan_011063 includes broken-up asphalt. |
+| 3 | Road-marking deterioration, possibly a combined marking class | High for markings; moderate for deterioration; exact code unresolved | Japan_002840 shows worn zebra stripes. Japan_004750 and Japan_005362 box worn lane paint and crossing markings. Several Indian examples have faint markings with ambiguous boundaries. |
+| 4 | D40 pothole or localized pavement loss | Moderate | Japan_006731 and Japan_012191 show discrete dark defects within small boxes. India_000659 has multiple separate localized patches. Shadows, repairs and shallow defects are difficult to distinguish at sheet resolution. |
+
+### Valid boxes by country
+
+| Country | ID 0 | ID 1 | ID 2 | ID 3 | ID 4 |
+|---|---:|---:|---:|---:|---:|
+| China | 4,104 | 2,359 | 934 | 1,049 | 321 |
+| Czech Republic | 988 | 399 | 161 | 0 | 197 |
+| India | 1,555 | 68 | 2,021 | 1,372 | 3,187 |
+| Japan | 4,049 | 3,979 | 6,198 | 8,284 | 2,243 |
+| Norway | 8,570 | 1,730 | 468 | 0 | 461 |
+| United States | 6,750 | 3,295 | 834 | 0 | 135 |
+
+All five column totals reconcile with the Phase 0 valid-box counts. ID 4 occurs in all six countries, with 5,430 of 6,544 boxes in India and Japan. ID 3 is absent from three countries and heavily concentrated in Japan. These patterns support investigating ID 3 as the extra marking category and retaining ID 4 as a candidate target. Frequencies alone cannot identify a class. [Country counts](../reports/class_by_country.csv)
+
+### Camera sources and disposition
+
+Recommend holding **China_Drone (2,401 images)** outside the core vehicle-camera split. China_Drone_000917 shows a top-down road and sidewalk and China_Drone_001329 a foreshortening-free overhead crossing. Recommend keeping **China_MotorBike (1,977 images)** with its source identity preserved. China_MotorBike_001932 shows an oblique view along a lane, while China_MotorBike_000235 is a close downward view. This extends vehicle-mounted coverage, with a different framing distribution from a car dashboard. All original sources and labels remain available for the user's decision.
+
+Review each [contact sheet and its seed-42 sample manifest](../reports/figures/class_check/). Phase 2b awaits explicit approval of class handling, camera scope and grouping.

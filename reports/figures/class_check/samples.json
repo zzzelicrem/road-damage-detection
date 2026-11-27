@@ -1,0 +1,72 @@
+{
+  "0": [
+    "val/images/Japan_011002.jpg",
+    "train/images/Czech_000872.jpg",
+    "train/images/China_Drone_001329.jpg",
+    "test/images/Japan_000263.jpg",
+    "train/images/Japan_010033.jpg",
+    "train/images/Japan_006595.jpg",
+    "train/images/Japan_004203.jpg",
+    "train/images/India_000685.jpg",
+    "test/images/India_005812.jpg",
+    "train/images/China_MotorBike_001932.jpg",
+    "val/images/United_States_001578.jpg",
+    "test/images/India_009588.jpg"
+  ],
+  "1": [
+    "test/images/Norway_005320.jpg",
+    "train/images/United_States_001889.jpg",
+    "train/images/China_MotorBike_000018.jpg",
+    "train/images/United_States_003023.jpg",
+    "train/images/Norway_004309.jpg",
+    "train/images/China_Drone_000917.jpg",
+    "train/images/China_Drone_000839.jpg",
+    "train/images/China_MotorBike_000235.jpg",
+    "train/images/Japan_002661.jpg",
+    "train/images/Japan_003714.jpg",
+    "train/images/United_States_000938.jpg",
+    "train/images/United_States_003335.jpg"
+  ],
+  "2": [
+    "train/images/China_MotorBike_001430.jpg",
+    "train/images/Japan_005362.jpg",
+    "val/images/Japan_010011.jpg",
+    "train/images/Japan_006749.jpg",
+    "test/images/India_000839.jpg",
+    "train/images/Japan_010442.jpg",
+    "train/images/China_Drone_001414.jpg",
+    "train/images/Japan_002897.jpg",
+    "val/images/Japan_011063.jpg",
+    "train/images/United_States_001026.jpg",
+    "train/images/Japan_010432.jpg",
+    "train/images/Japan_002600.jpg"
+  ],
+  "3": [
+    "train/images/Japan_001562.jpg",
+    "val/images/Japan_011675.jpg",
+    "train/images/Japan_004750.jpg",
+    "train/images/India_004036.jpg",
+    "train/images/India_002967.jpg",
+    "train/images/Japan_005924.jpg",
+    "train/images/India_003299.jpg",
+    "train/images/Japan_005362.jpg",
+    "test/images/Japan_005233.jpg",
+    "train/images/Japan_004922.jpg",
+    "train/images/Japan_012087.jpg",
+    "train/images/Japan_002840.jpg"
+  ],
+  "4": [
+    "test/images/India_004430.jpg",
+    "train/images/Czech_000814.jpg",
+    "val/images/Japan_006731.jpg",
+    "train/images/Japan_007209.jpg",
+    "train/images/Japan_011209.jpg",
+    "train/images/India_002137.jpg",
+    "train/images/Japan_002641.jpg",
+    "train/images/India_000659.jpg",
+    "train/images/Japan_012191.jpg",
+    "train/images/India_008524.jpg",
+    "test/images/India_009250.jpg",
+    "train/images/United_States_003555.jpg"
+  ]
+}
