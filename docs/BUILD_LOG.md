@@ -19,3 +19,4 @@ Phase 2a complete. Detached scripts/audit_phase2a.py finished. Read frame_simila
 
 Recorded superseding ten-hour, two-stage plan. Checked Phase 2a state: no confirmed class remap or exact Phase 2b specification. Paused before data changes per class-definition gate.
 Stage 1 resumed with user-confirmed taxonomy. Reconciled local counts against supplied paper counts. Disk free 43,678,658,560 bytes. Only one known invalid box. New budget 4.5 GPU hours.
+Prepared reproducible builder, deterministic group assignment, cap, sidecar, manifests, figures and verification. Inventory assertions passed before first hardlink was blocked. Authorized recovery launched detached (PID 23688). Official pretrained detector downloads succeeded. Prepared training and smoke orchestration; syntax check passed, runtime tests pending.

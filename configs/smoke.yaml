@@ -1,0 +1,10 @@
+stages:
+  - name: smoke_v8_w2
+    script: scripts/train_yolo.py
+    args: [--model, weights/yolov8s.pt, --data, data/smoke.yaml, --epochs, 2, --workers, 2, --resume]
+  - name: smoke_v8_w4
+    script: scripts/train_yolo.py
+    args: [--model, weights/yolov8s.pt, --data, data/smoke.yaml, --epochs, 2, --workers, 4, --resume]
+  - name: smoke_faster
+    script: scripts/train_faster.py
+    args: [--data, data/smoke.yaml, --epochs, 2, --limit, 48, --workers, 2]

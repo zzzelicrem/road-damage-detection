@@ -32,3 +32,8 @@ Detached audit finished. No job running. Full review in docs/PROJECT_REVIEW.md, 
 
 
 
+
+## Latest Stage 1 recovery point (supersedes older status)
+Taxonomy reconciliation committed/pushed in 4466b1d. Raw label inventory passed the five class total assertions and the single Japan zero-width exception. Initial sandbox build hit WinError 5 on the first external hardlink. Approved detached builder PID 23688 uses scripts/build_data.py, logs/build_data.out and logs/build_data.err. First command on resume: Get-Content logs/build_data.err -Tail 8; Get-Content logs/build_data.out -Tail 1; Test-Path reports/phase2b.json. Do not rerun an active job. Three official pretrained weights downloaded under ignored weights/. No training started.
+
+Once build completes, verify file and manifest counts, train background cap, source/block boundaries, hardlinks/resizes, labels and empty shares; report actual numbers, disk and EDA, update both docs, commit/push/tag phase-2b. Then launch smoke plan with powershell -File scripts/start_queue.ps1 -Plan configs/smoke.yaml. Current train_yolo.py, train_faster.py, train_queue.py and plan_training.py are prepared and syntax checked only. Before full launch check losses and total VRAM, elapsed training budget, validate timing and 8-epoch fraction, record plan and complete steps D–F in the active two-stage plan. Stage 2 still requires user trigger.
