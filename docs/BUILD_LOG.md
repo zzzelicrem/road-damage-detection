@@ -16,3 +16,5 @@ Phase 1 checkpoint: scripts/setup_env.ps1 finished. pip check reported no broken
 Phase 2a: searched local Downloads mapping documents and ZIP member names; 194 candidate documents, no matching taxonomy evidence. No default Kaggle cache found. Prepared scripts/audit_phase2a.py for all neighbor pairs vs seed-42 same-source/split controls, valid-box histograms and 12 example images per ID. Runtime images are decoded individually.
 
 Phase 2a complete. Detached scripts/audit_phase2a.py finished. Read frame_similarity.csv and class_by_country.csv, reconciled each ID total with audit.json, verified 12 distinct samples per sheet, and visually inspected id_0.jpg through id_4.jpg. Read-only filename inventory compared widths 50/100/200. Documented interpretations and pending decisions in PROJECT_REVIEW.md. No label edits, exclusions or split assignments.
+
+Recorded superseding ten-hour, two-stage plan. Checked Phase 2a state: no confirmed class remap or exact Phase 2b specification. Paused before data changes per class-definition gate.
