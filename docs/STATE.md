@@ -12,3 +12,5 @@ Pool paired images from all original splits, including empty-label backgrounds. 
 
 ## 20-hour schedule from clarification
 Hours 0–1 environment; 1–2.5 Phase 2a and review; 2.5–3.5 Phase 2b; 3.5–4 smoke/worker test; 4–7 YOLOv8s; 7–10 YOLO11s; 10–11.5 Faster R-CNN; 11.5–14 evaluation and galleries; 14–15 CAM; 15–17 ONNX and CPU demo; 17–19 reports/tests; 19–20 reserve. Training allowance 8 h including smoke, below 12 h ceiling. At 640 and AMP use measured smoke throughput to cap both YOLO runs identically before launch. VRAM target ~5.2 GB; max four workers; no RAM cache. Keep phase gates, launch long jobs detached with logs and PID, then end turn. Skip stretch work.
+
+Python 3.12.10 installed via winget; fresh project .venv verified with python -V. Real main push succeeded using git -c credential.username=zzzelicrem push origin main. Setup launcher below starts the remaining install; first check Get-Content logs/env.out -Tail 5 and logs/env.err. When verified, inspect requirements.txt and finish the Phase 1 checkpoint.
