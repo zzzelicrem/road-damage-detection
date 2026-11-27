@@ -1,10 +1,10 @@
 # Active plan: two stages, approximately 10 hours remaining at latest user update
 
-This section supersedes historical phase gates and the 20-hour schedule below. No job running. Phase 2a is committed/pushed/tagged. Stage 1 starts at 2b. Blocked on referenced but missing Phase 2b instruction: available messages and state contain hypotheses only, no confirmed remap, Norway resize target or background cap. Ask for the missing specification before changing class definitions. First command on resume: Get-Content docs/STATE.md.
+This section supersedes historical phase gates and the 20-hour schedule below. No job running. Phase 2a is committed/pushed/tagged. Stage 1 starts at 2b. Mapping confirmed. Next command: .\.venv\Scripts\python.exe scripts/build_data.py. Use source-specific 100-ID blocks, seed 42, non-drone 70/15/15 stratified by source and pothole presence; drones train only. Retain old 0/1/2, map 4 to 3, sidecar old 3. Remove US 003917 and zero-width box, resize long sides above 1280 at JPEG quality 95, hardlink remaining images, cap train backgrounds at 20%.
 
 1. Build approved derived data, cleanup, grouped split, Norway resize, background cap, YAMLs, manifest and EDA; tag phase-2b. Originals read-only. Drone excluded from val/test.
 2. Run two-epoch YOLOv8s smoke on 5% subset, measure workers 2 vs 4, epoch time and peak VRAM. Smoke Faster R-CNN. Check finite losses and trend.
-3. At decision time recompute GPU hours = min(10, 0.6 * (remaining hours - 5)). Initial ceiling at ten hours is 3 h: 72/72/36 minutes for v8s/11s/Faster R-CNN. Reserve five hours for finishing. Reduce baseline epochs, then both YOLO epoch counts equally, then seeded stratified training fraction. Log measured inputs and decisions.
+3. Total GPU training budget 4.5 h including smoke. Target 40/40/20, about eight epochs or more per YOLO. Cut Faster R-CNN to 30 min or skip, then reduce seeded stratified train fraction identically for both YOLO models. Measure and log actual smoke data.
 4. Launch one detached PowerShell + Python sequential queue with per-epoch resume, skip completed stages, continue after model failures, per-model logs, logs/queue.status and temporary SetThreadExecutionState sleep prevention. No polling. If sandbox blocks launch, give manual launch and resume commands.
 5. While queue runs, CPU-test Phase 4–7 code with smoke checkpoints: unified evaluator with source metrics, CAM, app, README/REPORT skeletons, pytest and run.ps1. No competing GPU jobs. Commit/push each piece. Tag stage-1, give monitor/resume commands, ETA and verification checklist and stop.
 6. Only on "continue stage 2" after training, run evaluation, galleries, champion selection, CAM, ONNX and CPU latency, demo test, results documentation and measured resume bullets. Commit/push/tag phases 4–7 and deliver combined checkpoint.
@@ -29,5 +29,6 @@ Hours 0–1 environment; 1–2.5 Phase 2a and review; 2.5–3.5 Phase 2b; 3.5–
 
 ## Checkpoint phase-2a
 Detached audit finished. No job running. Full review in docs/PROJECT_REVIEW.md, numeric results in reports/frame_similarity.csv and reports/class_by_country.csv, sheets id_0.jpg through id_4.jpg and samples.json in reports/figures/class_check/. Median hashes 29 vs 29 bits; no overall visual enrichment. Proposed 100-ID blocks per source (325 boundary pairs among 33,986), keep motorbike and hold drone outside core. Visual hypotheses: 0 longitudinal, 1 transverse, 2 alligator, 3 marking deterioration, 4 pothole. No authoritative conversion map. All five IDs and all sources untouched. No Phase 2b work started. Wait for user decision on IDs, camera sources and grouping. After approval first command: Get-Content docs/STATE.md. Apply approved decisions only.
+
 
 

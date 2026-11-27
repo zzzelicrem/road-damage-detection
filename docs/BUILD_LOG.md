@@ -18,3 +18,4 @@ Phase 2a: searched local Downloads mapping documents and ZIP member names; 194 c
 Phase 2a complete. Detached scripts/audit_phase2a.py finished. Read frame_similarity.csv and class_by_country.csv, reconciled each ID total with audit.json, verified 12 distinct samples per sheet, and visually inspected id_0.jpg through id_4.jpg. Read-only filename inventory compared widths 50/100/200. Documented interpretations and pending decisions in PROJECT_REVIEW.md. No label edits, exclusions or split assignments.
 
 Recorded superseding ten-hour, two-stage plan. Checked Phase 2a state: no confirmed class remap or exact Phase 2b specification. Paused before data changes per class-definition gate.
+Stage 1 resumed with user-confirmed taxonomy. Reconciled local counts against supplied paper counts. Disk free 43,678,658,560 bytes. Only one known invalid box. New budget 4.5 GPU hours.

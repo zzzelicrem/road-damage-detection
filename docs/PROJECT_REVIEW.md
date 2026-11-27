@@ -124,3 +124,19 @@ All five column totals reconcile with the Phase 0 valid-box counts. ID 4 occurs 
 Recommend holding **China_Drone (2,401 images)** outside the core vehicle-camera split. China_Drone_000917 shows a top-down road and sidewalk and China_Drone_001329 a foreshortening-free overhead crossing. Recommend keeping **China_MotorBike (1,977 images)** with its source identity preserved. China_MotorBike_001932 shows an oblique view along a lane, while China_MotorBike_000235 is a close downward view. This extends vehicle-mounted coverage, with a different framing distribution from a car dashboard. All original sources and labels remain available for the user's decision.
 
 Review each [contact sheet and its seed-42 sample manifest](../reports/figures/class_check/). Phase 2b awaits explicit approval of class handling, camera scope and grouping.
+
+## Phase 2b taxonomy reconciliation
+
+The user verified the original numeric mapping against the training-set category figure in the [RDD2022 paper](https://arxiv.org/abs/2209.08538). Each cell gives local valid boxes / paper boxes, before duplicate removal. Both Chinese camera sources are pooled here.
+
+| Country | Old 0 / D00 | Old 1 / D10 | Old 2 / D20 | Old 4 / D40 |
+|---|---:|---:|---:|---:|
+| Japan | 4049/4049 | 3979/3979 | 6198/6199 | 2243/2243 |
+| India | 1555/1555 | 68/68 | 2021/2021 | 3187/3187 |
+| Czech | 988/988 | 399/399 | 161/161 | 197/197 |
+| Norway | 8570/8570 | 1730/1730 | 468/468 | 461/461 |
+| US | 6750/6750 | 3295/3295 | 834/834 | 135/135 |
+| China | 4104/4104 | 2359/2359 | 934/934 | 321/321 |
+| Total | 26016/26016 | 11830/11830 | 10616/10617 | 6544/6544 |
+
+Japan_001265 line 4 accounts for the single missing valid D20 box (zero width). Approved target mapping 0→0, 1→1, 2→2, 4→3. Preserve old ID 3 road-marking blur in the sidecar and manifest only.
