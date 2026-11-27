@@ -4,3 +4,5 @@ Phase 0 inventory used Get-ChildItem, py -0, nvidia-smi, DriveInfo.AvailableFree
 
 Prepared scripts/audit_dataset.py to decode all images with Pillow, hash original image bytes, pair labels, inspect geometry, and count neighboring frame IDs across splits. Runtime output belongs in logs/audit.out and logs/audit.err.
 
+
+Completed detached audit (PID 20652); logs/audit.out ended with Complete: reports/audit.json. Read aggregate JSON, inspected Japan_001265 and both duplicate label files, checked the adjacent preprocessing notebook for mapping and compared the official challenge taxonomy. Wrote docs/PROJECT_REVIEW.md. No dataset writes. Phase 0 checkpoint uses tag phase-0.

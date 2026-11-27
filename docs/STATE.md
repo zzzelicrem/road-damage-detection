@@ -1,9 +1,7 @@
-# Phase 0 in progress
+# Phase 0 complete
 
-Workspace C:\Projects\road-damage-detection. Original data C:\Users\Mercilezzz\Downloads\RDD_SPLIT is read-only. No installs or training. Keep all later phases gated on the user's "go".
+Workspace C:\Projects\road-damage-detection. No active job. Wait for the user's "go" before Phase 1. No installs, training, conversion or changes to Downloads. Review docs/PROJECT_REVIEW.md and reports/audit.json for results and decisions. Reproducible full scan in scripts/audit_dataset.py. Logs are local under logs/.
 
-Inventory found train, val, test, each with images and labels, totalling 38,385 JPEG and 38,385 TXT files. System launcher lists only Python 3.14. Existing Pillow 12.1.1 can audit images. GPU RTX 3050 Laptop 6144 MiB, driver 610.62. C: had 54,952,734,720 bytes free.
+38,385 paired images, five numeric IDs, 11,724 empty labels, one zero-width row, one within-train duplicate pair with differing annotations and 15,723 adjacent cross-split frame-ID pairs. Split rebuild recommended, awaiting approval before Phase 2. ID mapping unresolved: obtain converter map or match original named boxes before any filtering. No proposed additions approved.
 
-Detached audit uses scripts/audit_dataset.py with the existing Python. From the workspace check progress with `Get-Content logs/audit.out -Tail 5; Get-Content logs/audit.err -Tail 5`. PID in logs/audit.pid. Completion produces reports/audit.json atomically. If absent check logs and PID before rerunning.
-
-Next command on completion: `Get-Content reports/audit.json -Raw | ConvertFrom-Json | Select-Object -ExpandProperty train`. Summarize all splits, duplicate groups, anomalies and adjacent IDs; independently check class-name provenance. Write docs/PROJECT_REVIEW.md with split recommendation, hardware risks, ranked proposals and 24-hour schedule. Update BUILD_LOG and STATE, commit, push, tag phase-0 and give checkpoint. Do not advance to Phase 1.
+After "go", first command: py -0p. If 3.12 remains absent, install it as authorized in Phase 1. Then create .venv, install pinned CUDA stack, verify GPU, set up repo and verify push. Stop after Phase 1. Original input C:\Users\Mercilezzz\Downloads\RDD_SPLIT must stay read-only. Phase 2 should keep derived image/label bytes outside Git. User budget 24 h total, 12 h GPU training, ~5.2 GB VRAM. Never poll long runs; launch detached, record PID, logs and resume command, then end turn.
